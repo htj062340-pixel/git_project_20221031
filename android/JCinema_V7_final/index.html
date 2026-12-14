@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J-Cinema V6 | 영화 취향 테스트</title>
+<link rel="icon" href="https://img.icons8.com/emoji/48/film-frames.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --accent: #ff3e50;
+    --bg: #090909;
+    --surface: #171717;
+    --muted: #aaa;
+    --line: #303030;
+    --gold: #ffc107;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body {
+    background: var(--bg);
+    color: #eee;
+    font-family: Pretendard, Arial, sans-serif;
+    line-height: 1.6;
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.navbar {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    width: 100%;
+    padding: 17px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(9,9,9,.93);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #252525;
+}
+.logo { font-size: 25px; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 20px; color: #ccc; font-size: 14px; align-items: center; flex-wrap: wrap; }
+.nav-links a:hover { color: white; }
+.visitor-badge {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #ddd;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.visitor-badge strong { color: var(--gold); font-weight: 700; }
+.auth-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: #ddd;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.auth-btn:hover { border-color: white; color: white; }
+
+.hero {
+    min-height: 550px;
+    padding: 150px 8% 90px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg,rgba(9,9,9,.98),rgba(9,9,9,.75),rgba(9,9,9,.3)),
+        linear-gradient(0deg,#090909,transparent 45%),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=2070') center/cover;
+}
+.hero-content { max-width: 690px; }
+.eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 3px; font-size: 12px; }
+.hero h1 { font-size: clamp(40px,6vw,70px); line-height: 1.1; margin: 15px 0 20px; }
+.hero p { max-width: 540px; color: #ccc; }
+.hero-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+
+.primary, .outline {
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-weight: 700;
+}
+.primary { border: 0; background: var(--accent); color: white; }
+.primary:hover { background: #e62e40; }
+.outline { background: transparent; border: 1px solid #777; color: white; }
+.outline:hover { border-color: white; }
+
+.section { padding: 65px 6%; }
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.section-head h2 { font-size: 28px; }
+.section-head p { color: var(--muted); font-size: 14px; }
+
+.sub-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+.scope-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.scope-tab {
+    background: #121212;
+    border: 1px solid var(--line);
+    color: #ccc;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.scope-tab.active, .scope-tab:hover {
+    background: #242424;
+    border-color: var(--accent);
+    color: #fff;
+}
+.sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.sort-select {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: #eee;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+.toolbar {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 0 15px;
+    border-radius: 8px;
+    min-width: min(100%,320px);
+}
+.search input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: white;
+    padding: 13px 0;
+}
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: #bbb;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+.filter.active, .filter:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px 14px;
+}
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+.movie-card:hover { transform: translateY(-4px); }
+.poster-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--surface);
+    aspect-ratio: 2/3;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.poster-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.movie-card:hover img { transform: scale(1.04); }
+.status-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 4px;
+    z-index: 2;
+    letter-spacing: 0.3px;
+}
+.now-badge { background: rgba(255, 62, 80, 0.94); }
+.upcoming-badge { background: rgba(37, 99, 235, 0.94); }
+.wish-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.65);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    z-index: 2;
+    transition: background 0.2s, color 0.2s;
+}
+.wish-btn:hover { background: rgba(0,0,0,0.85); }
+.wish-btn.active { color: var(--gold); }
+
+.movie-info { padding-top: 8px; }
+.movie-title {
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #eaeaea;
+}
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+.rating { color: var(--gold); font-weight: 600; }
+.empty {
+    grid-column: 1/-1;
+    padding: 45px 15px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: 10px;
+}
+
+.board-section { background: #101010; border-top: 1px solid #222; }
+.board-layout {
+    display: grid;
+    grid-template-columns: minmax(260px,.8fr) minmax(0,1.2fr);
+    gap: 28px;
+    align-items: start;
+}
+.board-form, .board-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+}
+.board-form h3, .board-list h3 { font-size: 18px; margin-bottom: 16px; }
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 12px; color: #bbb; margin-bottom: 6px; }
+.field input, .field textarea, .field select {
+    width: 100%;
+    background: #101010;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    color: #eee;
+    padding: 11px 12px;
+    outline: none;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 125px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.board-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+.board-top h3 { margin: 0; }
+.board-count { color: var(--muted); font-size: 12px; }
+.post-list { display: grid; gap: 12px; }
+.post { border: 1px solid #333; background: #111; border-radius: 9px; padding: 16px; }
+.post-head { display: flex; justify-content: space-between; gap: 12px; }
+.post-title { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.post-movie { font-size: 12px; color: var(--accent); margin-top: 3px; }
+.post-author { font-size: 12px; color: #aaa; white-space: nowrap; }
+.post-content { white-space: pre-wrap; overflow-wrap: anywhere; color: #d0d0d0; font-size: 14px; margin: 12px 0; }
+.post-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #888;
+    font-size: 11px;
+}
+.post-actions { display: flex; gap: 6px; align-items: center; }
+.reply-toggle-btn, .delete-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: #bbb;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+}
+.reply-toggle-btn:hover, .delete-btn:hover { border-color: #888; color: #fff; }
+.replies-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #2c2c2c;
+    display: grid;
+    gap: 8px;
+}
+.reply-item {
+    background: #171717;
+    border: 1px solid #262626;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 12px;
+}
+.reply-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+.reply-text {
+    color: #dcdcdc;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.reply-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+.reply-form input {
+    background: #0d0d0d;
+    border: 1px solid #353535;
+    border-radius: 6px;
+    color: #eee;
+    padding: 7px 10px;
+    font-size: 12px;
+    outline: none;
+}
+.reply-form input.reply-author { width: 105px; }
+.reply-form input.reply-input { flex: 1; min-width: 150px; }
+.reply-submit-btn {
+    background: var(--accent);
+    border: 0;
+    color: #fff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.no-posts { text-align: center; color: #888; padding: 30px 10px; }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(0,0,0,.82);
+    padding: 25px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+.modal.open { display: flex; }
+.modal-box {
+    position: relative;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 14px;
+    max-width: 760px;
+    width: 100%;
+    padding: 28px;
+}
+.close {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    border: 0;
+    background: transparent;
+    color: #ddd;
+    font-size: 30px;
+}
+.detail-layout { display: grid; grid-template-columns: 220px 1fr; gap: 25px; }
+.detail-poster { width: 100%; border-radius: 9px; aspect-ratio: 2/3; object-fit: cover; }
+.detail-copy h2 { font-size: 27px; line-height: 1.25; margin: 5px 0 8px; }
+.detail-overview { color: #ccc; font-size: 14px; margin: 14px 0; }
+.tip-box {
+    background: #222;
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 16px;
+}
+.tip-box strong { color: var(--accent); display: block; margin-bottom: 3px; }
+.detail-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+.auth-form-container h2 { margin-bottom: 15px; font-size: 22px; }
+.auth-switch { text-align: center; margin-top: 15px; font-size: 13px; color: var(--muted); }
+.auth-switch span { color: var(--accent); cursor: pointer; font-weight: 600; }
+
+.site-footer {
+    padding: 25px 6% 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #777;
+    font-size: 12px;
+}
+.tmdb-note { width: 100%; color: #555; font-size: 11px; margin-top: 5px; }
+
+.bottom-contact-bar {
+    background: #0d0d0d;
+    border-top: 1px solid #1f1f1f;
+    padding: 10px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 12px;
+    color: #888;
+    flex-wrap: wrap;
+}
+.bottom-contact-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #aaa;
+    transition: color 0.2s;
+}
+.bottom-contact-bar a:hover { color: var(--accent); }
+
+.cgv-tab {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 35;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 17px;
+    box-shadow: 0 8px 28px #0009;
+    font-weight: 700;
+}
+.cgv-panel {
+    display: none;
+    position: fixed;
+    right: 18px;
+    bottom: 78px;
+    z-index: 35;
+    width: min(340px,calc(100vw - 36px));
+    background: #171717;
+    border: 1px solid #393939;
+    border-radius: 13px;
+    padding: 18px;
+    box-shadow: 0 12px 40px #000b;
+}
+.cgv-panel.open { display: block; }
+.cgv-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cgv-panel p { font-size: 12px; color: #aaa; margin-bottom: 12px; }
+.cgv-panel-close { border: 0; background: transparent; color: #aaa; font-size: 22px; }
+.cgv-location-btn {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.cgv-nearby-list { display: grid; gap: 8px; }
+.cgv-nearby-list a {
+    display: block;
+    background: #222;
+    border: 1px solid #333;
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 13px;
+}
+.cgv-nearby-list a span { display: block; color: #aaa; font-size: 11px; margin-top: 3px; }
+.toast {
+    position: fixed;
+    z-index: 80;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    background: #292929;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    display: none;
+}
+.toast.show { display: block; }
+
+@media(max-width:1100px) {
+    .movie-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media(max-width:900px) {
+    .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .board-layout { grid-template-columns: 1fr; }
+}
+@media(max-width:700px) {
+    .navbar { padding: 14px 5%; }
+    .logo { font-size: 22px; }
+    .nav-links { gap: 10px; font-size: 12px; }
+    .hero { padding: 125px 6% 75px; }
+    .section { padding: 48px 5%; }
+    .section-head { align-items: start; flex-direction: column; gap: 5px; }
+    .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+    .movie-title { font-size: 13px; }
+    .board-form, .board-list { padding: 16px; }
+    .detail-layout { grid-template-columns: 110px 1fr; gap: 15px; }
+    .detail-copy h2 { font-size: 20px; }
+    .modal { padding: 12px; }
+    .modal-box { padding: 20px 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .site-footer { padding: 22px 5% 12px; }
+    .bottom-contact-bar { gap: 12px; font-size: 11px; }
+    .cgv-tab { right: 12px; bottom: 14px; }
+    .cgv-panel { right: 12px; bottom: 68px; }
+}
+@media(max-width:480px) {
+    .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+<style>
+:root{--accent:#edbd81;--bg:#101217;--surface:#191d25;--line:#303540;--gold:#f3c98e;--muted:#a0a6b3}body{background:var(--bg);color:#f4f2ee}.navbar{background:#101217e8;border-color:#ffffff12}.logo{letter-spacing:2px}.hero{min-height:650px;background:linear-gradient(90deg,#101217 0%,#101217ad 42%,#10121722 100%),linear-gradient(0deg,#101217,transparent 55%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2200&q=85') center/cover}.hero h1{font-size:clamp(52px,8vw,100px);letter-spacing:-.075em;font-weight:800}.hero h1 em{font-style:normal;color:var(--accent)}.primary,.cgv-tab,.cgv-location-btn,.reply-submit-btn{color:#16130f;background:var(--accent)}.primary:hover{background:#ffdaa7;color:#16130f}.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-55px 6% 20px;position:relative}.quicklinks a{display:flex;align-items:center;gap:18px;border:1px solid #ffffff20;border-radius:16px;background:#1c2029ed;padding:24px;font-weight:700}.quicklinks i{font-size:24px;color:var(--accent)}.quicklinks small{display:block;font-size:12px;color:var(--muted);font-weight:400}.quicklinks b{margin-left:auto;color:var(--accent)}.section-head h2{font-size:36px;letter-spacing:-1.5px}.poster-wrap{border-radius:13px}.movie-title{font-size:15px}.movie-grid{gap:26px 17px}.board-section{background:#13161c}.board-form,.board-list,.modal-box{background:#1b1f28;border-color:#333945}.post{background:#14171e}.filter.active,.filter:hover{color:#16130f}.scope-tab.active{background:#332b24}.visitor-badge{background:#1b2029}.hero .eyebrow,.section .eyebrow{letter-spacing:3px}.now-badge{background:#ac493e}.upcoming-badge{background:#365b85}.modal{align-items:safe center}.quicklinks a:hover{border-color:var(--accent);transform:translateY(-2px)}@media(max-width:700px){.quicklinks{grid-template-columns:1fr;margin:0 5%}.quicklinks a{padding:16px}.hero{min-height:570px}.navbar{position:sticky;flex-wrap:wrap;gap:8px}.hero{padding-top:65px}.nav-links{gap:9px}}
+</style></head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="#home">J<span>·</span>CINEMA</a>
+    <div class="nav-links"><a class="match-nav" href="#cinemaMatch">영화 취향 테스트 · V6</a>
+        <a href="#movies">영화</a>
+        <a href="#board">커뮤니티</a>
+        <a href="bus.html">버스정류장</a>
+        <a href="/tour.html" rel="noopener noreferrer">경기투어</a>
+        <div class="visitor-badge" title="방문자 통계">
+            <i class="fa-solid fa-eye"></i>
+            <span>오늘 <strong id="todayVisitors">0</strong></span>
+            <span>·</span>
+            <span>누적 <strong id="totalVisitors">0</strong></span>
+        </div>
+        <button class="auth-btn" onclick="openAuthModal('login')">로그인</button>
+        <button class="auth-btn primary" style="padding:6px 14px;" onclick="openAuthModal('signup')">회원가입</button>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">YOUR MOVIE JOURNAL</div>
+        <h1>당신의 다음<br><em>인생 영화.</em></h1>
+        <p>새로운 개봉작부터 오래 기억될 명작까지. 취향을 발견하고, 이야기를 나누고, 극장으로 떠나세요.</p>
+        <div class="hero-actions"><a class="primary" href="#cinemaMatch">오늘 뭐 볼까? · 영화 취향 테스트</a>
+            <a class="primary" href="#movies">영화 둘러보기 <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="outline" href="#board">감상평 작성하기</a>
+            <a class="outline" href="/tour.html" rel="noopener noreferrer">경기투어 가이드</a>
+        </div>
+    </div>
+</header>
+<div class="quicklinks"><a href="#movies"><i class="fa-solid fa-film"></i><div>영화 탐색<small>취향에 맞는 작품 발견</small></div><b>↗</b></a><a href="/tour.html"><i class="fa-solid fa-map"></i><div>경기투어<small>경기도 여행 가이드</small></div><b>↗</b></a><a href="bus.html"><i class="fa-solid fa-bus"></i><div>버스정류장<small>실시간 도착 정보</small></div><b>↗</b></a></div>
+
+<main>
+<section class="section" id="cinemaMatch"><div class="section-head"><div><div class="eyebrow">CINEMA MATCH / PERSONAL DISCOVERY</div><h2>오늘 뭐 볼까?</h2></div><p>기분과 동행인, 시간에 맞춰 나만의 영화를 찾아보세요.</p></div><div class="cm-shell"><aside class="cm-panel"><span class="cm-tag">YOUR MOVIE COMPASS</span><h3>영화 선택이<br>어려운 당신에게.</h3><p>8개의 질문으로 오늘의 취향을 분석합니다. 로그인 없이도 이용할 수 있어요.</p><div class="cm-stat"><span>분석 요소</span><b>8가지</b></div><div class="cm-stat"><span>추천 방식</span><b>가중치 기반</b></div><div class="cm-stat"><span>영화 데이터</span><b>TMDB / 기존 목록</b></div><div class="cm-actions"><button class="outline" id="cmQuick">랜덤 영화 뽑기</button><button class="outline" id="cmDuel">영화 이상형 월드컵</button></div><p id="cmHistory"></p></aside><div class="cm-panel" id="cmMain" aria-live="polite"></div></div></section>
+<section class="section" id="movies">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">EXPLORE THE COLLECTION</div><h2>영화 탐색</h2>
+        </div>
+        <p>포스터를 누르면 상세 정보와 맞춤 관람 팁을 볼 수 있어요.</p>
+    </div>
+
+    <div class="sub-bar">
+        <div class="scope-tabs">
+            <button class="scope-tab active" onclick="setScope('all', this)">전체 영화</button>
+            <button class="scope-tab" onclick="setScope('now', this)"><i class="fa-solid fa-ticket"></i> 최근 개봉작</button>
+            <button class="scope-tab" onclick="setScope('upcoming', this)"><i class="fa-regular fa-calendar-plus"></i> 개봉예정</button>
+            <button class="scope-tab" onclick="setScope('korean', this)">한국영화</button>
+            <button class="scope-tab" onclick="setScope('foreign', this)">외국영화</button>
+        </div>
+        <div class="sort-wrap">
+            <label for="sortSelect"><i class="fa-solid fa-arrow-down-wide-short"></i> 정렬</label>
+            <select id="sortSelect" class="sort-select" onchange="renderMovies()">
+                <option value="default">기본순</option>
+                <option value="rating-desc">별점순 (높은순)</option>
+                <option value="rating-asc">별점순 (낮은순)</option>
+                <option value="year-desc">최신순</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <label class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="영화 제목 검색..." oninput="renderMovies()">
+        </label>
+        <div class="filters">
+            <button class="filter active" onclick="setFilter('all',this)">전체</button>
+            <button class="filter" onclick="setFilter('drama',this)">드라마</button>
+            <button class="filter" onclick="setFilter('action',this)">액션</button>
+            <button class="filter" onclick="setFilter('romance',this)">로맨스</button>
+            <button class="filter" onclick="setFilter('horror',this)">공포</button>
+            <button class="filter" onclick="setFilter('animation',this)">애니메이션</button>
+            <button class="filter" onclick="setFilter('sci-fi',this)">SF</button>
+            <button class="filter" onclick="setFilter('wish',this)"><i class="fa-solid fa-star"></i> 찜목록</button>
+        </div>
+    </div>
+    <div class="movie-grid" id="movieGrid"><div class="empty">TMDB 영화 정보를 불러오는 중입니다.</div></div>
+</section>
+
+<section class="section board-section" id="board">
+    <div class="section-head">
+        <div>
+            <div class="eyebrow">THE COMMUNITY</div><h2>시네마 라운지</h2>
+            <p>영화에 대한 짧은 감상과 별점을 자유롭게 남겨보세요.</p>
+        </div>
+        <p>로그인 후 감상평 작성</p>
+    </div>
+
+    <div class="board-layout">
+        <form class="board-form" id="postForm">
+            <h3><i class="fa-regular fa-pen-to-square"></i> 감상평 작성</h3>
+            <div class="field">
+                <label for="postAuthor">닉네임</label>
+                <input id="postAuthor" maxlength="20" placeholder="닉네임" required>
+            </div>
+            <div class="field">
+                <label for="postMovie">영화 제목</label>
+                <input id="postMovie" maxlength="80" placeholder="어떤 영화를 봤나요?" required list="movieOptions">
+                <datalist id="movieOptions"></datalist>
+            </div>
+            <div class="field">
+                <label for="postTitle">글 제목</label>
+                <input id="postTitle" maxlength="80" placeholder="한 줄 감상을 적어주세요" required>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="postRating">별점</label>
+                    <select id="postRating">
+                        <option value="5">★★★★★ 5점</option>
+                        <option value="4">★★★★☆ 4점</option>
+                        <option value="3">★★★☆☆ 3점</option>
+                        <option value="2">★★☆☆☆ 2점</option>
+                        <option value="1">★☆☆☆☆ 1점</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="postSpoiler">스포일러</label>
+                    <select id="postSpoiler">
+                        <option value="no">스포일러 없음</option>
+                        <option value="yes">스포일러 포함</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="postContent">내용</label>
+                <textarea id="postContent" maxlength="1000" placeholder="영화가 어땠는지 자유롭게 적어주세요." required></textarea>
+            </div>
+            <button class="primary" type="submit" style="width:100%">게시글 등록하기</button>
+        </form>
+
+        <div class="board-list">
+            <div class="board-top">
+                <h3>최근 감상평</h3>
+                <span class="board-count" id="postCount">0개의 글</span>
+            </div>
+            <div class="post-list" id="postList"></div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer" id="footer">
+    <div>© 2026 J-Cinema · 영화 취향 기록장</div>
+    <div class="tmdb-note">포스터 이미지 출처: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+</footer>
+
+<div class="bottom-contact-bar">
+    <a href="https://www.instagram.com" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+    <span>|</span>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
+    <span>|</span>
+    <a href="mailto:dt7192@naver.com"><i class="fa-regular fa-envelope"></i> dt7192@naver.com</a>
+</div>
+
+<div class="modal" id="movieModal" onclick="if(event.target===this)closeMovie()">
+    <div class="modal-box">
+        <button class="close" onclick="closeMovie()">&times;</button>
+        <div class="detail-layout">
+            <img class="detail-poster" id="detailPoster" src="" alt="영화 포스터">
+            <div class="detail-copy">
+                <div class="eyebrow" id="detailGenre"></div>
+                <h2 id="detailTitle"></h2>
+                <div class="movie-meta" style="justify-content:flex-start;gap:15px">
+                    <span id="detailYear"></span>
+                    <span class="rating" id="detailRating"></span>
+                </div>
+                <p class="detail-overview" id="detailOverview"></p>
+                <div class="tip-box" id="detailTip">
+                    <strong>💡 맞춤 관람 팁</strong>
+                    <span id="detailTipText"></span>
+                </div>
+                <div class="detail-actions">
+                    <button class="primary" onclick="writeAboutMovie()">이 영화 감상평 쓰기</button>
+                    <button class="outline" onclick="closeMovie()">닫기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="authModal" onclick="if(event.target===this)closeAuthModal()">
+    <div class="modal-box" style="max-width: 420px;">
+        <button class="close" onclick="closeAuthModal()">&times;</button>
+        <div class="auth-form-container" id="loginFormContainer">
+            <h2>로그인</h2>
+            <form onsubmit="handleAuth(event, 'login')">
+                <div class="field">
+                    <label>이메일</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="field">
+                    <label>비밀번호</label>
+                    <input type="password" placeholder="비밀번호 입력" required>
+                </div>
+                <button class="primary" type="submit" style="width:100%; margin-top: 10px;">로그인</button>
+            </form>
+            <div class="auth-switch">
+                계정이 없으신가요? <span onclick="switchAuthMode('signup')">회원가입하기</span>
+            </div>
+        </div>
+        <div class="auth-form-container" id="signupFormContainer" style="display:none;">
+            <h2>회원가입</h2>
+            <form onsubmit="handleAuth(event, 'signup')">
+                <div class="field">
+                    <label>닉네임</label>
+                    <input type="text" placeholder="사용할 닉네임" required>
+                </div>
+                <div class="field">
+                    <label>이메일</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="field">
+                    <label>비밀번호</label>
+                    <input type="password" placeholder="비밀번호 설정" required>
+                </div>
+                <button class="primary" type="submit" style="width:100%; margin-top: 10px;">회원가입 완료</button>
+            </form>
+            <div class="auth-switch">
+                이미 계정이 있으신가요? <span onclick="switchAuthMode('login')">로그인하기</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="cgv-tab" onclick="toggleCgvPanel()">
+    <i class="fa-solid fa-location-dot"></i> 주변 CGV
+</button>
+
+<div class="cgv-panel" id="cgvPanel">
+    <div class="cgv-panel-head">
+        <h3><i class="fa-solid fa-map-location-dot"></i> 주변 CGV 찾기</h3>
+        <button class="cgv-panel-close" onclick="toggleCgvPanel()">&times;</button>
+    </div>
+    <p>현재 위치를 허용하면 지도에서 가까운 CGV를 검색할 수 있어요.</p>
+    <button class="cgv-location-btn" onclick="openNearbyCgv()">
+        <i class="fa-solid fa-location-crosshairs"></i> 내 위치로 주변 CGV 찾기
+    </button>
+    <div class="cgv-nearby-list">
+        <a href="https://www.google.com/maps/search/?api=1&query=CGV+동탄" target="_blank" rel="noopener">CGV 동탄<span>지도에서 위치 보기 ↗</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=CGV+동탄역" target="_blank" rel="noopener">CGV 동탄역<span>지도에서 위치 보기 ↗</span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=CGV+동탄호수공원" target="_blank" rel="noopener">CGV 동탄호수공원<span>지도에서 위치 보기 ↗</span></a>
+        <a href="https://www.cgv.co.kr/cnm/findCgv" target="_blank" rel="noopener">전국 CGV 찾아보기<span>CGV 공식 극장 찾기 ↗</span></a>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const movies = [];
+
+let activeFilter = 'all';
+let activeScope = 'all';
+
+function initVisitors() {
+    const todayKey = new Date().toISOString().slice(0, 10);
+    let total = Number(localStorage.getItem('jcinema_total_visitors') || '0');
+    let dailyMap = {};
+    try {
+        dailyMap = JSON.parse(localStorage.getItem('jcinema_daily_visitors') || '{}');
+    } catch {
+        dailyMap = {};
+    }
+
+    if (!sessionStorage.getItem('jcinema_session_counted')) {
+        total += 1;
+        dailyMap[todayKey] = (Number(dailyMap[todayKey]) || 0) + 1;
+        sessionStorage.setItem('jcinema_session_counted', '1');
+        localStorage.setItem('jcinema_total_visitors', String(total));
+        localStorage.setItem('jcinema_daily_visitors', JSON.stringify(dailyMap));
+    }
+
+    document.getElementById('todayVisitors').textContent = (dailyMap[todayKey] || 1).toLocaleString();
+    document.getElementById('totalVisitors').textContent = (total || 1).toLocaleString();
+}
+
+function getWishlist() {
+    try {
+        return JSON.parse(localStorage.getItem('jcinema_wishlist') || '[]');
+    } catch {
+        return [];
+    }
+}
+
+function toggleWish(id, event) {
+    event.stopPropagation();
+    let wishlist = getWishlist();
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        showToast('찜 목록에서 해제되었습니다.');
+    } else {
+        wishlist.push(id);
+        showToast('찜 목록에 추가되었습니다!');
+    }
+    localStorage.setItem('jcinema_wishlist', JSON.stringify(wishlist));
+    renderMovies();
+}
+
+function renderMovies() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sortBy = document.getElementById('sortSelect').value;
+    const wishlist = getWishlist();
+
+    const filtered = movies.filter(movie => {
+        if (!movie.title.toLowerCase().includes(query)) return false;
+        if (activeScope === 'now' && movie.status !== 'now') return false;
+        if (activeScope === 'upcoming' && movie.status !== 'upcoming') return false;
+        if (activeScope === 'korean' && movie.country !== 'korean') return false;
+        if (activeScope === 'foreign' && movie.country !== 'foreign') return false;
+        if (activeFilter === 'wish') return wishlist.includes(movie.id);
+        return activeFilter === 'all' || movie.genre === activeFilter;
+    });
+
+    if (sortBy === 'rating-desc') filtered.sort((a, b) => b.rating - a.rating);
+    else if (sortBy === 'rating-asc') filtered.sort((a, b) => a.rating - b.rating);
+    else if (sortBy === 'year-desc') filtered.sort((a, b) => b.year - a.year);
+
+    const grid = document.getElementById('movieGrid');
+    if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">조건에 맞는 영화가 없습니다.</div>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(movie => {
+        const isWished = wishlist.includes(movie.id);
+        const safeTitle = escapeHTML(movie.title);
+        const badgeHtml = movie.status === 'now'
+            ? '<span class="status-badge now-badge">최근 개봉</span>'
+            : (movie.status === 'upcoming' ? '<span class="status-badge upcoming-badge">개봉예정</span>' : '');
+
+        return `
+            <article class="movie-card" onclick="openMovie(${movie.id})">
+                <div class="poster-wrap">
+                    ${badgeHtml}
+                    <button type="button" class="wish-btn ${isWished ? 'active' : ''}" onclick="toggleWish(${movie.id}, event)">
+                        <i class="fa-${isWished ? 'solid' : 'regular'} fa-star"></i>
+                    </button>
+                    <img src="${movie.poster}" alt="${safeTitle} 포스터" loading="lazy" onerror="this.closest('.movie-card').remove()">
+                </div>
+                <div class="movie-info">
+                    <div class="movie-title">${safeTitle}</div>
+                    <div class="movie-meta">
+                        <span>${movie.year} · ${movie.genreName.split(' · ')[0]}</span>
+                        <span class="rating"><i class="fa-solid fa-star"></i> ${movie.rating.toFixed(1)}</span>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+function setScope(scope, button) {
+    activeScope = scope;
+    document.querySelectorAll('.scope-tab').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    renderMovies();
+}
+
+function setFilter(filter, button) {
+    activeFilter = filter;
+    document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    renderMovies();
+}
+
+function openMovie(id) {
+    const movie = movies.find(item => item.id === id);
+    if (!movie) return;
+
+    const statusLabel = movie.status === 'now'
+        ? ' · 최근 개봉작'
+        : (movie.status === 'upcoming' ? ' · 개봉예정' : '');
+
+    document.getElementById('detailPoster').src = movie.poster;
+    document.getElementById('detailTitle').textContent = movie.title;
+    document.getElementById('detailGenre').textContent = movie.genreName + statusLabel;
+    document.getElementById('detailYear').textContent = movie.year;
+    document.getElementById('detailRating').innerHTML = '<i class="fa-solid fa-star"></i> ' + movie.rating.toFixed(1);
+    document.getElementById('detailOverview').textContent = movie.overview;
+    document.getElementById('detailTipText').innerHTML = movie.tip;
+    document.getElementById('movieModal').classList.add('open');
+    document.getElementById('movieModal').dataset.movie = movie.title;
+}
+
+function closeMovie() {
+    document.getElementById('movieModal').classList.remove('open');
+}
+
+function writeAboutMovie() {
+    const title = document.getElementById('movieModal').dataset.movie || '';
+    closeMovie();
+    document.getElementById('postMovie').value = title;
+    document.getElementById('board').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('postTitle').focus();
+}
+
+function openAuthModal(mode) {
+    document.getElementById('authModal').classList.add('open');
+    switchAuthMode(mode);
+}
+
+function closeAuthModal() {
+    document.getElementById('authModal').classList.remove('open');
+}
+
+function switchAuthMode(mode) {
+    document.getElementById('loginFormContainer').style.display = mode === 'login' ? 'block' : 'none';
+    document.getElementById('signupFormContainer').style.display = mode === 'signup' ? 'block' : 'none';
+}
+
+function handleAuth(event, type) {
+    event.preventDefault();
+    closeAuthModal();
+    showToast(type === 'login' ? '로그인되었습니다.' : '회원가입이 완료되었습니다!');
+}
+
+function getPosts() {
+    try {
+        return JSON.parse(localStorage.getItem('jcinema_board_posts') || '[]');
+    } catch {
+        return [];
+    }
+}
+
+function savePosts(posts) {
+    localStorage.setItem('jcinema_board_posts', JSON.stringify(posts));
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[character]));
+}
+
+function addReply(event, postId) {
+    event.preventDefault();
+    const form = event.target;
+    const author = form.querySelector('.reply-author').value.trim();
+    const text = form.querySelector('.reply-input').value.trim();
+    if (!author || !text) return;
+
+    const posts = getPosts();
+    const target = posts.find(p => String(p.id) === String(postId));
+    if (!target) return;
+
+    if (!Array.isArray(target.replies)) target.replies = [];
+    target.replies.push({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        author,
+        text,
+        createdAt: Date.now()
+    });
+
+    savePosts(posts);
+    renderPosts();
+    showToast('대댓글이 등록되었습니다!');
+}
+
+function deleteReply(postId, replyId) {
+    const posts = getPosts();
+    const target = posts.find(p => String(p.id) === String(postId));
+    if (!target || !Array.isArray(target.replies)) return;
+    target.replies = target.replies.filter(r => String(r.id) !== String(replyId));
+    savePosts(posts);
+    renderPosts();
+    showToast('대댓글이 삭제되었습니다.');
+}
+
+function deletePost(postId) {
+    const posts = getPosts().filter(p => String(p.id) !== String(postId));
+    savePosts(posts);
+    renderPosts();
+    showToast('게시글이 삭제되었습니다.');
+}
+
+function renderPosts() {
+    const posts = getPosts().sort((a, b) => b.createdAt - a.createdAt);
+    document.getElementById('postCount').textContent = posts.length + '개의 글';
+
+    const list = document.getElementById('postList');
+    if (!posts.length) {
+        list.innerHTML = '<div class="no-posts">아직 작성된 감상평이 없어요.<br>첫 번째 감상평을 남겨보세요!</div>';
+        return;
+    }
+
+    list.innerHTML = posts.map(post => {
+        const replies = Array.isArray(post.replies) ? post.replies : [];
+        const ratingNum = Number(post.rating) || 5;
+        const stars = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum);
+        const dateStr = new Date(post.createdAt || Date.now()).toLocaleString('ko-KR', {
+            month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+        });
+
+        return `
+            <article class="post">
+                <div class="post-head">
+                    <div>
+                        <div class="post-title">${escapeHTML(post.title)}</div>
+                        <div class="post-movie">${escapeHTML(post.movie)} · <span class="rating">${stars}</span>${post.spoiler === 'yes' ? ' · 스포일러 포함' : ''}</div>
+                    </div>
+                    <div class="post-author">${escapeHTML(post.author)}</div>
+                </div>
+                <p class="post-content">${escapeHTML(post.content)}</p>
+                <div class="post-bottom">
+                    <span>${dateStr}</span>
+                    <div class="post-actions">
+                        <button type="button" class="reply-toggle-btn" onclick="document.getElementById('reply-input-${post.id}').focus()">
+                            <i class="fa-regular fa-comment-dots"></i> 대댓글 ${replies.length}
+                        </button>
+                        <button type="button" class="delete-btn" onclick="deletePost('${post.id}')">삭제</button>
+                    </div>
+                </div>
+                <div class="replies-box">
+                    ${replies.map(reply => `
+                        <div class="reply-item">
+                            <div class="reply-meta">
+                                <span><strong>${escapeHTML(reply.author)}</strong> · ${new Date(reply.createdAt || Date.now()).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}</span>
+                                <button type="button" class="delete-btn" onclick="deleteReply('${post.id}', '${reply.id}')">삭제</button>
+                            </div>
+                            <div class="reply-text">${escapeHTML(reply.text)}</div>
+                        </div>
+                    `).join('')}
+                    <form class="reply-form" onsubmit="addReply(event, '${post.id}')">
+                        <input type="text" class="reply-author" maxlength="20" placeholder="닉네임" required>
+                        <input type="text" id="reply-input-${post.id}" class="reply-input" maxlength="300" placeholder="대댓글을 입력하세요..." required>
+                        <button type="submit" class="reply-submit-btn">등록</button>
+                    </form>
+                </div>
+            </article>
+        `;
+    }).join('');
+}
+
+document.getElementById('postForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const author = document.getElementById('postAuthor').value.trim();
+    const movie = document.getElementById('postMovie').value.trim();
+    const title = document.getElementById('postTitle').value.trim();
+    const rating = document.getElementById('postRating').value;
+    const spoiler = document.getElementById('postSpoiler').value;
+    const content = document.getElementById('postContent').value.trim();
+    if (!author || !movie || !title || !content) return;
+
+    const posts = getPosts();
+    posts.push({
+        id: Date.now(),
+        author,
+        movie,
+        title,
+        rating,
+        spoiler,
+        content,
+        replies: [],
+        createdAt: Date.now()
+    });
+    savePosts(posts);
+    this.reset();
+    renderPosts();
+    showToast('감상평이 등록되었습니다!');
+});
+
+function populateMovieOptions() {
+    document.getElementById('movieOptions').innerHTML = movies
+        .map(m => `<option value="${escapeHTML(m.title)}"></option>`)
+        .join('');
+}
+
+function toggleCgvPanel() {
+    document.getElementById('cgvPanel').classList.toggle('open');
+}
+
+function openNearbyCgv() {
+    if (!navigator.geolocation) {
+        window.open('https://www.google.com/maps/search/?api=1&query=CGV', '_blank', 'noopener');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            const { latitude, longitude } = pos.coords;
+            window.open(`https://www.google.com/maps/search/?api=1&query=CGV&center=${latitude},${longitude}`, '_blank', 'noopener');
+        },
+        () => window.open('https://www.google.com/maps/search/?api=1&query=CGV', '_blank', 'noopener')
+    );
+}
+
+let toastTimer;
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+initVisitors();
+populateMovieOptions();
+renderPosts();
+</script>
+<style>
+:root{--surface:#17191e;--line:#2d3039;--bg:#090a0e}
+body{background:var(--bg)}.navbar{background:#090a0eed}.hero{min-height:610px;background-blend-mode:normal;position:relative}.hero h1{letter-spacing:-3px}.section{max-width:1600px;margin:auto}.section-head h2{letter-spacing:-1px;font-size:32px}.poster-wrap{border-radius:14px;border:1px solid #ffffff12}.movie-card:hover .poster-wrap{box-shadow:0 12px 32px #ff3e5025}.movie-title{font-size:15px}.movie-meta{font-size:12px}.movie-info{padding:12px 3px}.board-form,.board-list{border-radius:18px}.filter,.scope-tab{transition:.2s}.enhance-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px;color:#aaa;font-size:13px}.enhance-bar select,.enhance-bar button{background:#17191e;color:#eee;border:1px solid #343640;border-radius:8px;padding:9px 13px}.enhance-bar button:hover{border-color:var(--accent)}.enhance-bar .sync{margin-left:auto}.movie-card:focus-visible{outline:2px solid var(--accent)}.nested-reply{margin:8px 0 0 15px;border-left:2px solid var(--accent);padding-left:12px}.nested-reply form{margin-top:8px}.reply-item .reply-toggle-btn{margin-top:6px}.poster-wrap img{background:#222}.movie-summary{font-size:13px;color:#aaa;margin-bottom:14px}.api-panel{max-width:500px}.api-panel p{color:#aaa;font-size:13px;margin:10px 0}.visitor-badge{white-space:nowrap}@media(max-width:700px){.navbar{flex-wrap:wrap;gap:8px}.hero{padding-top:180px;min-height:530px}.enhance-bar .sync{margin-left:0}.hero h1{letter-spacing:-2px}}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const genres={28:['action','액션'],12:['adventure','모험'],16:['animation','애니메이션'],35:['comedy','코미디'],80:['crime','범죄'],99:['documentary','다큐멘터리'],18:['drama','드라마'],10751:['family','가족'],14:['fantasy','판타지'],36:['history','역사'],27:['horror','공포'],10402:['music','음악'],9648:['mystery','미스터리'],10749:['romance','로맨스'],878:['sci-fi','SF'],53:['thriller','스릴러'],10752:['war','전쟁'],37:['western','서부']};
+const filters=document.querySelector('.filters');
+Object.values(genres).forEach(([key,label])=>{if(filters.querySelector(`[onclick*="'${key}'"]`))return;const b=document.createElement('button');b.className='filter';b.textContent=label;b.onclick=()=>setFilter(key,b);filters.insertBefore(b,filters.lastElementChild);});
+const bar=document.createElement('div');bar.className='enhance-bar';bar.innerHTML='<label>제작 국가 <select id="countryExtra"><option value="all">전체 국가</option><option value="korean">한국영화</option><option value="foreign">외국영화</option><option value="unknown">미확인</option></select></label><button id="resetExtra">필터 초기화</button><button class="sync" id="syncExtra">영화 정보 새로고침</button><button id="settingsExtra">API 설정</button><span id="syncState" role="status"></span>';
+$('movieGrid').before(bar);const summary=document.createElement('p');summary.className='movie-summary';$('movieGrid').before(summary);
+const archiveButton=document.createElement('button');archiveButton.className='scope-tab';archiveButton.textContent='지난 영화';archiveButton.onclick=()=>setScope('archive',archiveButton);document.querySelector('.scope-tabs').append(archiveButton);
+const modal=document.createElement('div');modal.className='modal';modal.id='apiExtra';modal.innerHTML='<div class="modal-box api-panel"><button class="close" type="button">×</button><h2>영화 데이터 연결</h2><p>TMDB API 키(v3)를 입력하면 한국 기준 최신 개봉 목록과 포스터, 평점을 불러옵니다. 실제 극장 상영시간은 극장 홈페이지에서 확인하세요.</p><div class="field"><label>TMDB API 키</label><input id="tmdbExtra" type="password" autocomplete="off" placeholder="API 키 입력"></div><div class="field"><label>KOBIS API 키 (선택)</label><input id="kobisExtra" type="password" autocomplete="off" placeholder="전일 박스오피스 확인용"></div><button class="primary" id="saveExtra">저장 및 연결</button> <a class="outline" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">TMDB 키 발급</a><p><a href="https://www.kobis.or.kr/kobisopenapi/" target="_blank" rel="noopener">KOBIS 키 발급</a> · 키는 현재 브라우저에만 저장됩니다.</p></div>';document.body.append(modal);
+modal.querySelector('.close').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+$('settingsExtra').textContent='연결 안내';$('settingsExtra').onclick=()=>{alert('API 인증키는 서버 .env 파일에서 관리합니다. start.bat 또는 python server.py로 실행하세요.');return;$('tmdbExtra').value=localStorage.getItem('jc_tmdb')||'';$('kobisExtra').value=localStorage.getItem('jc_kobis')||'';modal.classList.add('open')};
+$('saveExtra').onclick=()=>{localStorage.setItem('jc_tmdb',$('tmdbExtra').value.trim());localStorage.setItem('jc_kobis',$('kobisExtra').value.trim());modal.classList.remove('open');load()};
+const posterFallback='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="100%" height="100%" fill="#222"/><text x="50%" y="50%" fill="#aaa" text-anchor="middle" font-size="22">J CINEMA</text></svg>');
+renderMovies=function(){const q=$('searchInput').value.trim().toLowerCase();const w=getWishlist();const country=$('countryExtra').value;let list=movies.filter(m=>(m.title.toLowerCase().includes(q)||(m.originalTitle||'').toLowerCase().includes(q))&&(country==='all'||m.country===country)&&(['all','korean','foreign'].includes(activeScope)?(activeScope==='all'||m.country===activeScope):m.status===activeScope)&&(activeFilter==='all'||(activeFilter==='wish'?w.includes(m.id):(m.genres||[m.genre]).includes(activeFilter))));const sort=$('sortSelect').value;if(sort==='rating-desc'||sort==='rating-asc')list.sort((a,b)=>(a.rating==null)-(b.rating==null)||(sort==='rating-desc'?b.rating-a.rating:a.rating-b.rating));if(sort==='year-desc')list.sort((a,b)=>(b.release||String(b.year)).localeCompare(a.release||String(a.year)));summary.textContent=`${list.length}편의 영화 · 평점 10점 만점`;const grid=$('movieGrid');grid.innerHTML=list.length?list.map(m=>`<article class="movie-card" tabindex="0" role="button" onclick="openMovie(${m.id})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openMovie(${m.id})}"><div class="poster-wrap">${m.status==='now'?'<span class="status-badge now-badge">'+(m.confirmed?'전일 관객 확인':'최근 개봉')+'</span>':m.status==='upcoming'?'<span class="status-badge upcoming-badge">개봉예정</span>':''}<button class="wish-btn ${w.includes(m.id)?'active':''}" aria-label="찜하기" onclick="toggleWish(${m.id},event)"><i class="fa-${w.includes(m.id)?'solid':'regular'} fa-star"></i></button><img src="${escapeHTML(m.poster||posterFallback)}" alt="${escapeHTML(m.title)}" loading="lazy"></div><div class="movie-info"><div class="movie-title">${escapeHTML(m.title)}</div><div class="movie-meta"><span>${escapeHTML(m.release||m.year)} · ${m.country==='korean'?'한국':m.country==='foreign'?'외국':'미확인'}</span><span class="rating">★ ${m.rating==null?'미평가':m.rating.toFixed(1)}</span></div></div></article>`).join(''):'<div class="empty">조건에 맞는 영화가 없습니다. API 연결 상태 또는 검색 조건을 확인하세요.</div>';grid.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.onerror=null;img.src=posterFallback});};
+const oldOpen=openMovie;openMovie=function(id){const m=movies.find(x=>x.id===id);if(!m)return;const rating=m.rating;if(rating==null)m.rating=0;try{oldOpen(id)}finally{m.rating=rating}if(rating==null)$('detailRating').textContent='미평가';$('detailTipText').textContent=m.tip.replace(/\*\*/g,'');$('detailGenre').textContent=m.genreName+(m.status==='now'?(m.confirmed?' · 전일 관객 확인':' · 최근 개봉 (상영시간 확인 필요)'):m.status==='upcoming'?' · 개봉예정':'');$('detailYear').textContent=m.release||m.year;};
+$('countryExtra').onchange=renderMovies;$('resetExtra').onclick=()=>{$('countryExtra').value='all';$('sortSelect').value='default';$('searchInput').value='';setScope('all',document.querySelector('.scope-tab'));setFilter('all',filters.firstElementChild)};$('syncExtra').onclick=load;
+const dateKR=(date=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>p.value).join('-');
+let run=0;
+let controller;
+async function load(){
+ const token=++run,state=$('syncState'),button=$('syncExtra');
+ controller?.abort();controller=new AbortController();const signal=controller.signal;
+ if(location.protocol==='file:'){state.textContent='start.bat으로 서버를 실행하세요.';renderMovies();return}
+ button.disabled=true;state.textContent='TMDB 영화 정보 불러오는 중…';
+ const api=async(path,params={})=>{const u=new URL('/api/tmdb/'+path,location.origin);Object.entries({language:'ko-KR',...params}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u,{signal});if(!r.ok)throw Error('API '+r.status);return r.json()};
+ try{
+ const today=dateKR();const jobs=['now_playing','upcoming','popular','top_rated'].flatMap(type=>[1,2].map(async page=>({type,data:await api('movie/'+type,{region:'KR',page})})));
+ const settled=await Promise.allSettled(jobs),pages=settled.filter(x=>x.status==='fulfilled').map(x=>x.value),map=new Map();
+ if(!pages.length)throw Error('API 연결 실패');
+ for(const {type,data} of pages)for(const m of data.results||[]){if(m.adult||!Number.isInteger(m.id))continue;if(!map.has(m.id))map.set(m.id,{m,types:new Set()});map.get(m.id).types.add(type)}
+ if(token!==run)return;
+ const entries=[...map.values()], output=[];
+ function convert(m,types,detail){const kr=detail?.release_dates?.results?.find(x=>x.iso_3166_1==='KR');const dates=(kr?.release_dates||[]).filter(x=>[2,3].includes(x.type)).map(x=>x.release_date.slice(0,10)).sort();const past=dates.filter(d=>d<=today).at(-1),future=dates.find(d=>d>today);const status=types.has('now_playing')&&past?'now':types.has('upcoming')&&future&&!past?'upcoming':'archive';const countries=detail?.production_countries||[],country=countries.some(c=>c.iso_3166_1==='KR')?'korean':countries.length?'foreign':'unknown';const gs=(m.genre_ids||[]).map(id=>genres[id]).filter(Boolean);return {id:m.id+1000000,title:m.title||m.original_title||'제목 미정',originalTitle:m.original_title||'',year:Number((m.release_date||'').slice(0,4))||'미정',runtime:detail?.runtime||null,release:status==='upcoming'?future:past||m.release_date||'',genre:gs[0]?.[0]||'',genres:gs.map(g=>g[0]),genreName:[...gs.map(g=>g[1]),country==='korean'?'한국영화':country==='foreign'?'외국영화':'국가 미확인'].join(' · '),country,status,confirmed:false,rating:m.vote_count?Number(m.vote_average):null,overview:detail?.overview||m.overview||'등록된 줄거리가 없습니다.',poster:m.poster_path?'https://image.tmdb.org/t/p/w342'+m.poster_path:posterFallback,tip:'실제 상영 시간과 상영관은 극장 홈페이지에서 확인하세요.'}}
+ movies.splice(0,movies.length,...entries.map(({m,types})=>convert(m,types,null)));renderMovies();populateMovieOptions();state.textContent='TMDB 목록 표시 · 국내 개봉일 및 상세 정보 확인 중…';
+ let cursor=0,failed=0;
+ async function worker(){while(cursor<entries.length&&!signal.aborted){const i=cursor++, {m,types}=entries[i];let d=null;try{d=await api('movie/'+m.id,{append_to_response:'release_dates'})}catch{failed++}if(token!==run)return;output[i]=convert(m,types,d);movies[i]=output[i];if((i+1)%12===0){renderMovies();state.textContent='상세 정보 확인 중… '+output.filter(Boolean).length+'/'+entries.length}}}
+ await Promise.all(Array.from({length:6},worker));if(token!==run)return;
+ renderMovies();populateMovieOptions();state.textContent='TMDB 연동 · '+movies.length+'편 · '+today+(failed||pages.length<jobs.length?' · 일부 정보 연결 실패':'');
+ }catch(e){if(token!==run)return;state.textContent='TMDB 연결 실패 · 인터넷 및 인증키 확인';renderMovies();populateMovieOptions()}
+ finally{if(token===run)button.disabled=false}
+}
+
+const originalRenderPosts=renderPosts;
+renderPosts=function(){originalRenderPosts();const posts=getPosts().sort((a,b)=>b.createdAt-a.createdAt);$('postList').querySelectorAll('.post').forEach((el,i)=>{const p=posts[i];if(!p)return;if(p.spoiler==='yes'){const content=el.querySelector('.post-content');const details=document.createElement('details');const sum=document.createElement('summary');sum.textContent='스포일러 포함 · 내용 펼치기';content.before(details);details.append(sum,content)}el.querySelectorAll('.reply-item').forEach((item,j)=>{const r=p.replies[j];const wrap=document.createElement('div');wrap.className='nested-reply';(r.children||[]).forEach(c=>{const child=document.createElement('div');child.className='reply-item';child.innerHTML='<div class="reply-meta"><strong>'+escapeHTML(c.author)+'</strong></div><div class="reply-text">'+escapeHTML(c.text)+'</div>';const del=document.createElement('button');del.className='delete-btn';del.textContent='삭제';del.onclick=()=>{const all=getPosts();const parent=all.find(x=>x.id===p.id)?.replies.find(x=>x.id===r.id);if(parent){parent.children=parent.children.filter(x=>x.id!==c.id);savePosts(all);renderPosts()}};child.append(del);wrap.append(child)});const b=document.createElement('button');b.className='reply-toggle-btn';b.textContent='↳ 답글 '+(r.children||[]).length;const f=document.createElement('form');f.className='reply-form';f.hidden=true;f.style.display='none';f.innerHTML='<input class="reply-author" maxlength="20" placeholder="닉네임" required><input class="reply-input" maxlength="300" placeholder="답글 작성" required><button class="reply-submit-btn">등록</button>';b.onclick=()=>{f.hidden=!f.hidden;f.style.display=f.hidden?'none':'flex';if(!f.hidden)f.querySelector('input').focus()};f.onsubmit=e=>{e.preventDefault();const author=f.querySelector('.reply-author').value.trim(),text=f.querySelector('.reply-input').value.trim();if(!author||!text)return;const all=getPosts();const parent=all.find(x=>x.id===p.id)?.replies.find(x=>x.id===r.id);if(!parent)return;(parent.children??=[]).push({id:Date.now()+'-'+Math.random(),author,text,createdAt:Date.now()});savePosts(all);renderPosts();showToast('답글이 등록되었습니다.')};item.append(b,wrap,f)});});};
+const badge=document.querySelector('.visitor-badge');badge.title='현재 브라우저의 방문 기록 (전체 사이트 방문자 통계 아님)';const localDay=dateKR();let stats;try{stats=JSON.parse(localStorage.getItem('jc_visits_v2')||'{"total":0,"days":{}}')}catch{stats={total:0,days:{}}}if(sessionStorage.getItem('jc_visit_day')!==localDay){stats.total++;stats.days[localDay]=(stats.days[localDay]||0)+1;sessionStorage.setItem('jc_visit_day',localDay);localStorage.setItem('jc_visits_v2',JSON.stringify(stats))}$('todayVisitors').textContent=stats.days[localDay]||0;$('totalVisitors').textContent=stats.total;badge.insertAdjacentHTML('beforeend','<span>· 내 브라우저</span>');
+const link=document.createElement('a');link.className='outline';link.href='https://www.cgv.co.kr/';link.target='_blank';link.rel='noopener';link.textContent='극장 상영시간 확인';document.querySelector('.detail-actions').append(link);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMovie();closeAuthModal();modal.classList.remove('open')}});renderPosts();load();
+})();
+</script>
+<style>.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pro-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}.pro-panel p{color:#aaa;font-size:14px;margin:12px 0}.pro-panel .filters{margin:16px 0}.pro-recs,#planList{display:grid;gap:8px;margin-top:18px}.pro-rec{display:flex;flex-direction:column;gap:6px;text-align:left;background:#101116;color:#eee;border:1px solid #333;border-radius:10px;padding:12px}.pro-rec span{color:#aaa;font-size:12px}.pro-panel a{display:inline-block} [hidden]{display:none!important}@media(max-width:760px){.pro-grid{grid-template-columns:1fr}}</style><script>(()=>{
+const $=id=>document.getElementById(id), esc=escapeHTML;let user=null, prefs=[];
+async function api(action,data){const r=await fetch('/api/app/'+action,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||'연결 오류');return j}
+async function safe(fn){try{await fn()}catch(e){showToast(e.message)}}
+const nav=document.querySelector('.nav-links'), auth=[...nav.querySelectorAll('.auth-btn')];const profile=document.createElement('button');profile.className='auth-btn';profile.hidden=true;nav.append(profile);profile.onclick=()=>safe(async()=>{await api('logout',{});await refresh();showToast('로그아웃되었습니다')});
+const link=document.createElement('a');link.href='#myCinema';link.textContent='나의 시네마';nav.prepend(link);
+const sec=document.createElement('section');sec.className='section';sec.id='myCinema';sec.innerHTML=`<div class="section-head"><div><div class="eyebrow">YOUR PERSONAL CINEMA</div><h2>나만의 영화 데이트 플래너</h2></div><p>영화 선택부터 이동과 관람 기록까지 한 곳에서</p></div><div class="pro-grid"><div class="pro-panel"><h3>01 · 취향 맞춤 영화 추천</h3><p>좋아하는 장르를 선택하면 영화 평점과 취향을 함께 반영합니다.</p><div id="prefChoices" class="filters"></div><button class="primary" id="savePrefs">취향 저장 및 추천</button><div id="recommendations" class="pro-recs"></div></div><div class="pro-panel"><h3>02 · 나의 관람 일정</h3><form id="planForm"><div class="field"><label>영화</label><input id="planMovie" list="movieOptions" required maxlength="100" placeholder="영화 제목"></div><div class="field"><label>관람 날짜</label><input type="date" id="planDay" required></div><div class="field"><label>영화관 또는 지역</label><input id="planPlace" maxlength="100" placeholder="예: CGV 동탄"></div><div class="field"><label>메모 / 함께 볼 사람</label><input id="planNote" maxlength="200"></div><button class="primary">관람 일정 저장</button></form><div id="planList"></div></div><div class="pro-panel"><h3>03 · 극장까지 이동</h3><p>관람 장소 근처 정류장을 검색하고 실시간 버스 도착 정보를 확인하세요.</p><a class="primary" href="bus.html">실시간 버스 확인</a> <a class="outline" href="https://www.cgv.co.kr/" target="_blank" rel="noopener">극장 시간표</a><p>실제 상영시간과 이동 소요시간은 각 서비스에서 확인합니다.</p></div></div>`;document.getElementById('board').before(sec);
+const genres=[['romance','로맨스'],['action','액션'],['horror','공포'],['drama','드라마'],['animation','애니메이션'],['comedy','코미디'],['sci-fi','SF'],['thriller','스릴러'],['fantasy','판타지'],['crime','범죄']];
+function choices(){$('prefChoices').innerHTML=genres.map(([v,t])=>`<label class="filter"><input type="checkbox" value="${v}" ${prefs.includes(v)?'checked':''}> ${t}</label>`).join('')}
+function recommendations(){const selected=[...$('prefChoices').querySelectorAll(':checked')].map(x=>x.value);const list=movies.filter(m=>selected.some(g=>(m.genres||[m.genre]).includes(g))).sort((a,b)=>{const score=m=>selected.filter(g=>(m.genres||[m.genre]).includes(g)).length*2+(m.rating||0);return score(b)-score(a)}).slice(0,5);$('recommendations').innerHTML=list.map(m=>`<button class="pro-rec" onclick="openMovie(${m.id})"><b>${esc(m.title)}</b><span>★ ${m.rating??'미평가'} · ${esc(m.genreName)}</span></button>`).join('')||'<p>장르를 선택하면 추천 영화가 표시됩니다.</p>'}
+$('prefChoices').onchange=recommendations;$('savePrefs').onclick=()=>safe(async()=>{if(!user)return openAuthModal('login');prefs=[...$('prefChoices').querySelectorAll(':checked')].map(x=>x.value);await api('prefs',{genres:prefs});recommendations();showToast('취향이 저장되었습니다')});
+$('planDay').value=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});$('planForm').onsubmit=e=>{e.preventDefault();safe(async()=>{if(!user)return openAuthModal('login');await api('plan',{movie:$('planMovie').value,day:$('planDay').value,place:$('planPlace').value,note:$('planNote').value});await plans();showToast('관람 일정이 저장되었습니다')})};
+async function plans(){const list=user?await api('plans'):[];$('planList').innerHTML=list.map(p=>`<div class="pro-rec"><b>${esc(p.movie)} · ${p.done?'관람 완료':'관람 예정'}</b><span>${esc(p.day)} · ${esc(p.place)} · ${esc(p.note)}</span><div><button class="scope-tab" data-plan="plan-done" data-id="${p.id}">${p.done?'예정으로':'관람 완료'}</button> <button class="scope-tab" data-plan="plan-delete" data-id="${p.id}">삭제</button> <a class="scope-tab" href="bus.html?q=${encodeURIComponent(p.place)}">주변 정류장 검색</a></div></div>`).join('')||'<p>저장된 일정이 없습니다.</p>'}
+$('planList').onclick=e=>{const b=e.target.closest('[data-plan]');if(b)safe(async()=>{await api(b.dataset.plan,{id:Number(b.dataset.id)});await plans()})};
+const detail=document.createElement('button');detail.className='outline';detail.textContent='관람 일정에 추가';detail.onclick=()=>{$('planMovie').value=$('movieModal').dataset.movie;closeMovie();location.hash='myCinema';$('planDay').focus()};document.querySelector('.detail-actions').append(detail);
+window.handleAuth=(e,type)=>{e.preventDefault();const f=e.target,inputs=f.querySelectorAll('input');safe(async()=>{const data=type==='signup'?{nick:inputs[0].value,email:inputs[1].value,password:inputs[2].value}:{email:inputs[0].value,password:inputs[1].value};await api(type,data);f.reset();closeAuthModal();await refresh();showToast(type==='signup'?'회원가입 및 로그인 완료':'로그인 완료')})};
+const old=$('postForm'), form=old.cloneNode(true);old.replaceWith(form);$('postAuthor').readOnly=true;form.onsubmit=e=>{e.preventDefault();safe(async()=>{if(!user)return openAuthModal('login');await api('post',{movie:$('postMovie').value,title:$('postTitle').value,rating:$('postRating').value,spoiler:$('postSpoiler').value,content:$('postContent').value});form.reset();$('postAuthor').value=user.nick;await posts();showToast('감상평 등록 완료')})};
+function replyForm(post,parent){return `<form class="reply-form" data-post="${post}" data-parent="${parent||''}"><input class="reply-input" maxlength="500" placeholder="${parent?'대댓글':'댓글'} 작성" required><button class="reply-submit-btn">등록</button></form>`}
+async function posts(){const data=await api('posts');$('postCount').textContent=data.length+'개의 글';$('postList').innerHTML=data.map(p=>{const tree=(parent=null,depth=0)=>p.replies.filter(r=>r.parent===parent).map(r=>`<div class="reply-item" style="margin-left:${Math.min(depth,3)*12}px"><b>${esc(r.author)}</b><div class="reply-text">${esc(r.text)}</div>${user?.id===r.uid?`<button class="delete-btn" data-delete="reply-delete" data-id="${r.id}">삭제</button>`:''}<details><summary>답글 작성</summary>${replyForm(p.id,r.id)}</details>${tree(r.id,depth+1)}</div>`).join('');return `<article class="post"><div class="post-head"><div><div class="post-title">${esc(p.title)}</div><div class="post-movie">${esc(p.movie)} · ${'★'.repeat(p.rating)}</div></div><span>${esc(p.author)}</span></div>${p.spoiler==='yes'?`<details><summary>스포일러 포함 · 펼치기</summary><p class="post-content">${esc(p.content)}</p></details>`:`<p class="post-content">${esc(p.content)}</p>`}${user?.id===p.uid?`<button class="delete-btn" data-delete="post-delete" data-id="${p.id}">삭제</button>`:''}<div class="replies-box">${tree()}${replyForm(p.id,null)}</div></article>`}).join('')||'<p class="no-posts">첫 번째 감상평을 남겨보세요.</p>'}
+$('postList').addEventListener('submit',e=>{e.preventDefault();safe(async()=>{if(!user)return openAuthModal('login');const f=e.target;await api('reply',{post:Number(f.dataset.post),parent:Number(f.dataset.parent)||null,text:f.querySelector('input').value});await posts()})});$('postList').onclick=e=>{const b=e.target.closest('[data-delete]');if(b)safe(async()=>{await api(b.dataset.delete,{id:Number(b.dataset.id)});await posts()})};
+async function refresh(){user=(await api('me')).user;auth.forEach(b=>b.hidden=!!user);profile.hidden=!user;profile.textContent=user?user.nick+' · 로그아웃':'';$('postAuthor').value=user?.nick||'';$('postAuthor').placeholder='로그인 후 작성';prefs=user?await api('prefs'):[];choices();recommendations();await Promise.all([plans(),posts()])}
+const badge=document.querySelector('.visitor-badge');badge.lastElementChild.textContent='· 방문 기록';badge.title='서버 기준 브라우저별 일일 방문 기록';safe(async()=>{const v=await api('visits');$('todayVisitors').textContent=v.today;$('totalVisitors').textContent=v.total});choices();safe(refresh);setInterval(()=>{if(!document.hidden)recommendations()},15000);
+})();
+</script><style>#cinemaMatch{background:radial-gradient(ellipse at 90% 0%,#382b32 0%,transparent 55%),#111217;border-block:1px solid #303039}.cm-shell{display:grid;grid-template-columns:1fr 1.6fr;gap:24px}.cm-panel{background:#1a1b22;border:1px solid #383740;border-radius:20px;padding:clamp(18px,3vw,36px)}.cm-panel h3{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:12px 0}.cm-panel p{color:#b9b8c2;margin:10px 0}.cm-options{display:grid;gap:10px;margin:22px 0}.cm-option{padding:15px;text-align:left;background:#24252d;color:#eee;border:1px solid #41414d;border-radius:12px}.cm-option[aria-pressed=true]{border-color:#edbd81;background:#42352e;color:#ffe4bd}.cm-progress{height:6px;background:#393942;border-radius:8px;overflow:hidden;margin:15px 0}.cm-progress div{height:100%;background:#edbd81;transition:width .2s}.cm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cm-actions button:disabled{opacity:.4;cursor:not-allowed}.cm-result{display:grid;gap:12px;margin-top:18px}.cm-film{display:grid;grid-template-columns:84px 1fr;gap:15px;background:#111217;padding:12px;border-radius:12px;border:1px solid #36363d}.cm-film img{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:8px}.cm-film h4{font-size:18px}.cm-film p{font-size:13px;margin:4px 0}.cm-tag{font-size:12px;color:#edbd81;letter-spacing:1px}.cm-stat{display:flex;justify-content:space-between;border-bottom:1px solid #36363d;padding:12px 0}.cm-stat b{color:#edbd81}.cm-panel select{max-width:100%;background:#111217;color:white;padding:10px;border:1px solid #454550;border-radius:8px}@media(max-width:800px){.cm-shell{grid-template-columns:1fr}}
+
+.match-nav{color:#edbd81!important;font-weight:800;border:1px solid #edbd81;padding:7px 12px;border-radius:9px} #cinemaMatch{scroll-margin-top:35px}</style><script>(()=>{
+const $=id=>document.getElementById(id), esc=escapeHTML;
+const questions=[
+['오늘 어떤 기분인가요?',[['편안하게 쉬고 싶어요',['comedy','family','drama']],['설렘이 필요해요',['romance','drama']],['스트레스를 날리고 싶어요',['action','adventure']],['오싹한 긴장감이 좋아요',['horror','thriller','mystery']]]],
+['누구와 함께 보나요?',[['혼자',['drama','mystery']],['연인',['romance','comedy']],['친구',['action','comedy','thriller']],['가족',['family','animation']]]],
+['어떤 이야기가 끌리나요?',[['감동적인 인물 이야기',['drama','romance']],['예측 불가능한 반전',['thriller','crime','mystery']],['새로운 세계와 모험',['sci-fi','fantasy','adventure']],['화려한 영상과 액션',['action','sci-fi']]]],
+['선호하는 분위기는?',[['밝고 유쾌한',['comedy','animation']],['잔잔하고 감성적인',['romance','drama']],['어둡고 긴장되는',['horror','thriller']],['웅장하고 신비로운',['fantasy','sci-fi']]]],
+['어느 나라의 영화가 좋나요?',[['한국 영화','korean'],['외국 영화','foreign'],['상관없어요','all']]],
+['관람 가능한 시간은?',[['90분 이하','short'],['91~120분','medium'],['120분 초과','long'],['상관없어요','all']]],
+['어떤 영화를 찾나요?',[['최근 개봉작','now'],['이미 개봉한 모든 영화','released'],['개봉예정작','upcoming']]],
+['평점과 취향 중 무엇이 더 중요한가요?',[['내 취향에 딱 맞는 영화','taste'],['평가가 좋은 영화','rating']]]];
+const labels={drama:'드라마',romance:'로맨스',action:'액션',adventure:'모험',comedy:'코미디',family:'가족',animation:'애니메이션',horror:'공포',thriller:'스릴러',mystery:'미스터리',crime:'범죄',fantasy:'판타지','sci-fi':'SF'};
+const types={drama:'감성 몰입형',romance:'로맨틱 감성형',action:'액션 탐험형',adventure:'모험가형',comedy:'유쾌한 힐링형',family:'따뜻한 공감형',animation:'상상력 탐험형',horror:'공포 탐험형',thriller:'반전 추리형',mystery:'미스터리 탐정형',crime:'반전 추리형',fantasy:'세계관 탐험형','sci-fi':'세계관 몰입형'};
+let step=0,answers=[],result=null,duel=[],winner=null;
+const main=$('cmMain');function history(){try{const h=JSON.parse(localStorage.getItem('cmLast')||'null');$('cmHistory').textContent=h?'최근 테스트: '+h.type+' · '+h.date:'아직 취향 테스트 기록이 없어요.'}catch{}}history();
+function draw(){result=null;const [q,opts]=questions[step];main.innerHTML=`<span class="cm-tag">QUESTION ${step+1} / ${questions.length}</span><div class="cm-progress"><div style="width:${(step+1)/questions.length*100}%"></div></div><h3>${q}</h3><div class="cm-options">${opts.map(([t],i)=>`<button class="cm-option" data-option="${i}" aria-pressed="${answers[step]===i}">${t}</button>`).join('')}</div><div class="cm-actions"><button class="outline" id="cmPrev" ${step===0?'disabled':''}>이전</button><button class="primary" id="cmNext" ${answers[step]===undefined?'disabled':''}>${step===questions.length-1?'결과 보기':'다음 질문'}</button></div>`;main.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{answers[step]=Number(b.dataset.option);draw()});$('cmPrev').onclick=()=>{step--;draw()};$('cmNext').onclick=()=>{if(step<questions.length-1){step++;draw()}else analyze()}}
+function val(i){return questions[i][1][answers[i]][1]}
+function analyze(){const weights={};for(let i=0;i<4;i++)for(const g of val(i))weights[g]=(weights[g]||0)+[3,2,3,2][i];const ranked=Object.keys(weights).sort((a,b)=>weights[b]-weights[a]);const country=val(4),time=val(5),scope=val(6),priority=val(7);const eligible=movies.filter(m=>(country==='all'||m.country===country)&&(scope==='released'?m.status!=='upcoming':m.status===scope)&&(time==='all'||(m.runtime>0&&(time==='short'?m.runtime<=90:time==='medium'?m.runtime>90&&m.runtime<=120:m.runtime>120))));const gs=m=>m.genres||[m.genre];const score=m=>gs(m).reduce((s,g)=>s+(weights[g]||0),0)*(priority==='taste'?3:1)+(m.rating||0)*(priority==='rating'?3:1);const list=eligible.filter(m=>gs(m).some(g=>weights[g])).sort((a,b)=>score(b)-score(a)).slice(0,6);result={type:types[ranked[0]],ranked,list,weights};try{localStorage.setItem('cmLast',JSON.stringify({type:result.type,date:new Date().toLocaleDateString('ko-KR')}))}catch{}history();main.innerHTML=`<span class="cm-tag">YOUR CINEMA TYPE</span><h3>${result.type}</h3><p>추천 장르: ${ranked.slice(0,3).map(g=>labels[g]).join(' · ')}</p><p>응답과 장르 일치 점수, 평점을 조합한 추천입니다. 실제 상영 여부는 극장에서 확인하세요.</p><div class="cm-result">${list.map(m=>film(m,gs(m).filter(g=>weights[g]).map(g=>labels[g]||g).join(' · ')+' 선호 장르 일치')).join('')||'<p>모든 조건에 맞는 영화가 없습니다. 시간이나 국가 조건을 변경하거나 영화 정보를 새로 불러온 뒤 다시 시도하세요.</p>'}</div><div class="cm-actions"><button class="outline" id="cmEdit">조건 수정</button><button class="outline" id="cmAgain">다시 테스트</button><button class="primary" id="cmSave">선호 장르 계정에 저장</button></div>`;bindFilms();$('cmEdit').onclick=()=>{step=4;draw()};$('cmAgain').onclick=reset;$('cmSave').onclick=async()=>{try{const r=await fetch('/api/app/prefs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({genres:ranked.slice(0,3)})});if(r.status===401){openAuthModal('login');return}if(!r.ok)throw Error();document.querySelectorAll('#prefChoices input').forEach(x=>x.checked=ranked.slice(0,3).includes(x.value));$('prefChoices')?.dispatchEvent(new Event('change',{bubbles:true}));showToast('추천 장르가 계정에 저장되었습니다.')}catch{showToast('저장 실패: 서버 연결을 확인하세요.')}}}
+function film(m,reason){return `<article class="cm-film"><img src="${esc(m.poster)}" alt="${esc(m.title)} 포스터"><div><h4>${esc(m.title)}</h4><p>★ ${m.rating??'미평가'} · ${esc(m.genreName)}${m.runtime?' · '+m.runtime+'분':''}</p><p>${esc(reason)}</p><div class="cm-actions"><button class="scope-tab" data-detail="${m.id}">상세 정보</button><button class="scope-tab" data-planfilm="${m.id}">관람 일정 추가</button></div></div></article>`}
+function bindFilms(){main.querySelectorAll('img').forEach(img=>img.onerror=()=>{img.style.visibility='hidden'});main.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openMovie(Number(b.dataset.detail)));main.querySelectorAll('[data-planfilm]').forEach(b=>b.onclick=()=>{const m=movies.find(x=>x.id===Number(b.dataset.planfilm));if(m&&$('planMovie')){$('planMovie').value=m.title;location.hash='myCinema';$('planDay').focus()}})}
+function reset(){step=0;answers=[];draw()}
+function shuffled(){return movies.filter(m=>m.status!=='upcoming').map(m=>({m,k:Math.random()})).sort((a,b)=>a.k-b.k).map(x=>x.m)}
+$('cmQuick').onclick=()=>{const m=shuffled()[0];main.innerHTML=`<span class="cm-tag">SURPRISE PICK</span><h3>오늘의 랜덤 영화</h3>${m?film(m,'이미 개봉한 영화 중 무작위 선택'):'<p>영화 목록이 비어 있습니다.</p>'}<div class="cm-actions"><button class="primary" id="cmReroll">다시 뽑기</button><button class="outline" id="cmBack">취향 테스트</button></div>`;bindFilms();$('cmReroll').onclick=$('cmQuick').onclick;$('cmBack').onclick=draw};
+$('cmDuel').onclick=()=>{duel=shuffled().slice(0,8);winner=duel.shift();if(!winner){showToast('영화 API 연결 후 이용해 주세요.');return}duelDraw(0)};
+function duelDraw(n){if(!duel.length){main.innerHTML=`<span class="cm-tag">YOUR WINNER</span><h3>최종 선택 영화</h3>${film(winner,'두 영화 중 더 보고 싶은 작품을 선택한 결과')}<div class="cm-actions"><button class="outline" id="cmBack">취향 테스트</button></div>`;bindFilms();$('cmBack').onclick=draw;return}const other=duel[0];main.innerHTML=`<span class="cm-tag">MOVIE DUEL · ROUND ${n+1}</span><h3>둘 중 더 보고 싶은 영화는?</h3><div class="cm-result">${[winner,other].map((m,i)=>film(m,'')+`<button class="primary" data-pick="${i}">${esc(m.title)} 선택</button>`).join('')}</div><button class="outline" id="cmBack">취향 테스트로 돌아가기</button>`;bindFilms();main.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(b.dataset.pick==='1')winner=other;duel.shift();duelDraw(n+1)});$('cmBack').onclick=draw}
+draw();})();
+</script><a href="#cinemaMatch" style="position:fixed;left:16px;bottom:24px;z-index:40;background:#edbd81;color:#171717;padding:12px 18px;border-radius:30px;font-weight:800;box-shadow:0 4px 18px #0008">영화 취향 테스트</a></body>
+</html>

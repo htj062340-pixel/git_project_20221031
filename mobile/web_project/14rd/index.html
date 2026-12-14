@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14rd · 경기도 여행 가이드 포털</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 네비게이션 바 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">14rd</span>
+        <span class="logo-text">경기투어 가이드</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#explore" class="nav-link active" data-service="Ggtouristattr" data-label="경기도 관광명소">관광명소</a>
+        <a href="#explore" class="nav-link" data-service="Ggtouristspot" data-label="경기도 관광지">관광지</a>
+        <a href="#explore" class="nav-link" data-service="Ggtouristcourse" data-label="경기도 관광코스">여행코스</a>
+        <a href="#explore" class="nav-link" data-service="Ggculturalheritage" data-label="경기도 문화유산">문화유산</a>
+        <a href="#explore" class="nav-link" data-service="Ggcamping" data-label="경기도 캠핑·야영장">캠핑·야영</a>
+        <a href="#api-console" class="nav-link">API 연동 설정</a>
+      </div>
+
+      <button type="button" id="copy-key-btn" class="nav-key-btn">인증키 복사</button>
+    </div>
+  </nav>
+
+  <!-- 메인 히어로 배너 -->
+  <header id="top" class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-tag">GYEONGGI TOURISM OPEN API PORTAL</span>
+        <h1>경기도의 명소와 여행 코스를<br />한눈에 둘러보세요</h1>
+        <p class="hero-desc">
+          경기데이터드림 공공데이터를 바탕으로 경기도 내 관광명소, 휴양 관광지, 추천 여행코스,
+          문화유산, 캠핑·야영장 정보를 지역별로 쉽게 탐색할 수 있는 여행 포털입니다.
+        </p>
+
+        <form id="hero-search-form" class="hero-search">
+          <div class="search-input-wrap">
+            <input
+              type="text"
+              id="hero-sigun-input"
+              placeholder="여행할 시·군명을 입력하세요 (예: 화성시, 수원시, 가평군, 양평군)"
+            />
+          </div>
+          <button type="submit" class="hero-submit-btn">여행지 찾기</button>
+        </form>
+
+        <div class="hero-regions">
+          <span>인기 지역:</span>
+          <button type="button" class="region-pill active" data-sigun="">경기도 전체</button>
+          <button type="button" class="region-pill" data-sigun="화성시">화성시</button>
+          <button type="button" class="region-pill" data-sigun="수원시">수원시</button>
+          <button type="button" class="region-pill" data-sigun="용인시">용인시</button>
+          <button type="button" class="region-pill" data-sigun="가평군">가평군</button>
+          <button type="button" class="region-pill" data-sigun="양평군">양평군</button>
+          <button type="button" class="region-pill" data-sigun="고양시">고양시</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card main-visual">
+          <div class="visual-badge">14rd TRAVEL</div>
+          <h2>오늘 떠나기 좋은 경기도</h2>
+          <p>지역을 고르고 테마 탭을 누르면 실시간 공공데이터 목록을 카드 형태로 확인할 수 있습니다.</p>
+          <div class="visual-stats">
+            <div class="stat-box">
+              <strong>5+</strong>
+              <span>관광 테마</span>
+            </div>
+            <div class="stat-box">
+              <strong>31</strong>
+              <span>시·군 필터</span>
+            </div>
+            <div class="stat-box">
+              <strong>JSON</strong>
+              <span>실시간 응답</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 테마별 큐레이션 섹션 -->
+  <section class="theme-showcase">
+    <div class="section-container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CURATED CATEGORIES</span>
+          <h2>테마별 여행 둘러보기</h2>
+        </div>
+        <p class="section-sub">원하는 테마 카드를 선택하면 아래 탐색 목록이 해당 데이터로 전환됩니다.</p>
+      </div>
+
+      <div class="theme-grid">
+        <button type="button" class="theme-card active" data-service="Ggtouristattr" data-label="경기도 관광명소">
+          <span class="theme-num">01</span>
+          <h3>관광명소</h3>
+          <p>경기도 대표 명소와 볼거리 정보를 조회합니다.</p>
+        </button>
+
+        <button type="button" class="theme-card" data-service="Ggtouristspot" data-label="경기도 관광지">
+          <span class="theme-num">02</span>
+          <h3>관광지</h3>
+          <p>나들이와 휴양을 위한 지역별 관광지를 확인합니다.</p>
+        </button>
+
+        <button type="button" class="theme-card" data-service="Ggtouristcourse" data-label="경기도 관광코스">
+          <span class="theme-num">03</span>
+          <h3>여행코스</h3>
+          <p>동선별로 구성된 추천 관광 코스를 살펴봅니다.</p>
+        </button>
+
+        <button type="button" class="theme-card" data-service="Ggculturalheritage" data-label="경기도 문화유산">
+          <span class="theme-num">04</span>
+          <h3>문화유산</h3>
+          <p>유서 깊은 역사 유적과 문화재 정보를 제공합니다.</p>
+        </button>
+
+        <button type="button" class="theme-card" data-service="Ggcamping" data-label="경기도 캠핑·야영장">
+          <span class="theme-num">05</span>
+          <h3>캠핑·야영장</h3>
+          <p>자연 속에서 머물 수 있는 야영장 정보를 찾습니다.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인 탐색 및 결과 섹션 -->
+  <main id="explore" class="explore-section">
+    <div class="section-container">
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button type="button" class="filter-tab active" data-service="Ggtouristattr" data-label="경기도 관광명소">관광명소</button>
+          <button type="button" class="filter-tab" data-service="Ggtouristspot" data-label="경기도 관광지">관광지</button>
+          <button type="button" class="filter-tab" data-service="Ggtouristcourse" data-label="경기도 관광코스">여행코스</button>
+          <button type="button" class="filter-tab" data-service="Ggculturalheritage" data-label="경기도 문화유산">문화유산</button>
+          <button type="button" class="filter-tab" data-service="Ggcamping" data-label="경기도 캠핑·야영장">캠핑·야영장</button>
+          <button type="button" class="filter-tab" data-service="custom" data-label="직접 Endpoint 조회">직접 입력</button>
+        </div>
+
+        <div class="filter-controls">
+          <input
+            type="text"
+            id="sigun-input"
+            class="control-input"
+            placeholder="시·군명 (예: 화성시)"
+          />
+          <input
+            type="text"
+            id="keyword-input"
+            class="control-input"
+            placeholder="명칭·주소·설명 키워드 검색"
+          />
+          <button type="button" id="fetch-btn" class="primary-btn">목록 불러오기</button>
+        </div>
+      </div>
+
+      <div id="alert-box" class="alert-box hidden"></div>
+
+      <div class="results-header">
+        <div>
+          <h2 id="results-heading">경기도 관광명소</h2>
+          <p id="results-summary" class="results-sub">원하는 조건으로 조회하거나 아래 버튼을 눌러 데이터를 불러오세요.</p>
+        </div>
+        <div class="results-actions">
+          <button type="button" id="toggle-json-btn" class="outline-btn">JSON 응답 보기</button>
+        </div>
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <div id="json-drawer" class="json-drawer hidden">
+        <div class="json-head">
+          <span>API 응답 데이터 (JSON)</span>
+          <button type="button" id="copy-json-btn" class="outline-btn small">JSON 복사</button>
+        </div>
+        <pre id="raw-json" class="raw-json"></pre>
+      </div>
+    </div>
+  </main>
+
+  <!-- API 연동 상세 설정 섹션 -->
+  <section id="api-console" class="api-console-section">
+    <div class="section-container">
+      <div class="console-box">
+        <div class="console-head">
+          <div>
+            <span class="section-kicker">DEVELOPER & API OPTIONS</span>
+            <h2>요청 파라미터 및 Endpoint 설정</h2>
+          </div>
+          <span class="key-badge">KEY: febf3515e7134ba9b167c547c512dce7</span>
+        </div>
+
+        <div id="custom-url-box" class="field hidden">
+          <label for="custom-url-input">커스텀 Endpoint URL</label>
+          <input
+            type="text"
+            id="custom-url-input"
+            placeholder="예: https://openapi.gg.go.kr/원하는서비스명"
+          />
+        </div>
+
+        <div class="console-grid">
+          <div class="field">
+            <label for="pindex-input">페이지 번호 (pIndex)</label>
+            <input type="number" id="pindex-input" value="1" min="1" />
+          </div>
+          <div class="field">
+            <label for="psize-input">페이지당 건수 (pSize)</label>
+            <input type="number" id="psize-input" value="12" min="1" max="100" />
+          </div>
+          <div class="field">
+            <label for="type-select">응답 포맷 (Type)</label>
+            <select id="type-select">
+              <option value="json" selected>json</option>
+              <option value="xml">xml</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="console-actions">
+          <button type="button" id="copy-url-btn" class="secondary-btn">요청 URL 복사</button>
+          <button type="button" id="reset-btn" class="outline-btn">필터 초기화</button>
+        </div>
+
+        <div id="endpoint-preview" class="endpoint-preview"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>14rd · 경기투어 가이드</strong>
+        <p>경기데이터드림 Open API 기반 웹 포트폴리오/조회 포털</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">맨 위로</a>
+        <a href="#explore">관광 탐색</a>
+        <a href="#api-console">API 설정</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 상세 정보 모달 -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-badge" class="card-badge"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" id="close-modal-btn" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modal-copy-btn" class="outline-btn small">항목 복사</button>
+        <button type="button" id="modal-done-btn" class="primary-btn small">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

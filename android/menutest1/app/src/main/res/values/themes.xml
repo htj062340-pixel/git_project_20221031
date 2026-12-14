@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.OptionMenuProject" parent="Theme.AppCompat.DayNight.NoActionBar" />
+
+    <style name="Base.myTheme.OptionMenuProject" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/ColorBar</item>
+        <item name="android:statusBarColor">@color/ColorBar</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.OptionMenuProject" parent="Base.myTheme.OptionMenuProject" />
+</resources>

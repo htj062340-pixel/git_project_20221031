@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: jcinema-pro
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile server.py account.py
+    startCommand: python server.py
+    envVars:
+      - key: TMDB_API_KEY
+        sync: false
+      - key: BUS_API_KEY
+        sync: false
